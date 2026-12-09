@@ -1,0 +1,50 @@
+package alekseiWoche1;
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class NumberGuessing {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        int geheim = random.nextInt(1, 101);
+        int versuche = 0;
+        int tipp;
+
+        System.out.println("Ich denke an eine Zahl zwischen 1 und 100.");
+
+        do {
+            tipp = readInt(scanner, "Dein Tipp: ", 1, 100);
+            versuche++;
+            if (tipp > geheim) {
+                System.out.println("Zu hoch!");
+            } else if (tipp < geheim) {
+                System.out.println("Zu niedrig!");
+            } else {
+            }
+        } while (tipp != geheim);
+        System.out.print("Richtig! Du hast " + versuche + " Versuche gebraucht.");
+        scanner.close();
+    }
+
+    static int readInt(Scanner scanner, String prompt, int min, int max) {
+        while (true) {
+            System.out.println(prompt);
+            if (!scanner.hasNextInt()) {
+                System.out.print("Das ist keine ganze Zahl.");
+                scanner.next();
+                continue;
+            }
+
+            int zahl = scanner.nextInt();
+            if (zahl >= min && zahl <= max) {
+                return zahl;
+            }
+            System.out.println("Bitte nur zwischen " + min + " und " + max + ".");
+
+        }
+    }
+}
