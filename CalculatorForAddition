@@ -1,0 +1,26 @@
+package alekseiWoche1;
+
+import java.util.Scanner;
+
+public class CalculatorForAddition {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        double a = readNumber(scanner, "Erste Zahl: ");
+        double b = readNumber(scanner, "Zweite Zahl: ");
+
+        double summe = a + b;
+        System.out.println("Summe: " + a + " + " + b + " = " + summe);
+
+        scanner.close();
+    }
+
+    static double readNumber(Scanner scanner, String prompt) {
+        System.out.print(prompt);
+        while (!scanner.hasNextDouble()) {
+            System.out.print("Keine gültige Zahl, bitte erneut: ");
+            scanner.next();
+        }
+        return scanner.nextDouble();
+    }
+}
