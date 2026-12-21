@@ -1,0 +1,29 @@
+package alekseiWoche1;
+
+import java.util.Scanner;
+
+public class FibonnaciRecursive {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int n = NumberGuessing.readInt(scanner, "Wie viele Fibonacci-Zahlen? ", 1, 50);
+
+        long start = System.currentTimeMillis();
+
+        for (int i = 0; i < n; i++) {
+            System.out.println(fib(i));
+        }
+
+        long dauer = System.currentTimeMillis() - start;
+        System.out.println("Dauer: " + dauer + " ms");
+
+        scanner.close();
+    }
+
+    static long fib(int n) {
+        if (n == 0 || n == 1) {
+            return n;
+        }
+        return fib(n - 1) + fib(n - 2);
+    }
+}
