@@ -5,13 +5,19 @@ import java.util.Scanner;
 public class CalculatorForAddition {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        String antwort;
+        do {
+            double a = readNumber(scanner, "Erste Zahl: ");
+            double b = readNumber(scanner, "Zweite Zahl: ");
+            double summe = a + b;
+            System.out.println("Summe: " + a + " + " + b + " = " + summe);
 
-        double a = readNumber(scanner, "Erste Zahl: ");
-        double b = readNumber(scanner, "Zweite Zahl: ");
+            scanner.nextLine();
+            System.out.print("Nochmal? (J/N):");
+            antwort = scanner.next();
+        } while (antwort.equalsIgnoreCase("j"));
 
-        double summe = a + b;
-        System.out.println("Summe: " + a + " + " + b + " = " + summe);
-
+        System.out.println("Tschüß!");
         scanner.close();
     }
 
