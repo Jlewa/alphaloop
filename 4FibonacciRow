@@ -1,1 +1,29 @@
+package alekseiWoche1;
 
+import java.util.Scanner;
+
+public class FibonacciRow1 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String antwort;
+        do {
+            int n = NumberGuessing.readInt(scanner, "Wie viele Fibonacci-Zahlen? ", 1, 93);
+
+            long a = 0;
+            long b = 1;
+
+            for (int i = 0; i < n; i++) {
+                System.out.println(a);
+                long summe = a + b;
+                a = b;
+                b = summe;
+            }
+            scanner.nextLine();
+            System.out.print("Nochmal? (J/N): ");
+            antwort = scanner.next();
+        } while (antwort.equalsIgnoreCase("j"));
+
+        System.out.println("Tschüß!");
+        scanner.close();
+    }
+}
