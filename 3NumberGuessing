@@ -6,35 +6,38 @@ import java.util.Scanner;
 public class NumberGuessing {
 
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        int geheim = random.nextInt(1, 101);
-        int versuche = 0;
-        int tipp;
-
-        System.out.println("Ich denke an eine Zahl zwischen 1 und 100.");
-
         do {
-            tipp = readInt(scanner, "Dein Tipp: ", 1, 100);
-            versuche++;
-            if (tipp > geheim) {
-                System.out.println("Zu hoch!");
-            } else if (tipp < geheim) {
-                System.out.println("Zu niedrig!");
-            } else {
-            }
-        } while (tipp != geheim);
-        System.out.print("Richtig! Du hast " + versuche + " Versuche gebraucht.");
+            int geheim = random.nextInt(1, 101);
+            int versuche = 0;
+            int tipp;
+
+            System.out.println("Ich denke an eine Zahl zwischen 1 und 100.");
+
+            do {
+                tipp = readInt(scanner, "Dein Tipp: ", 1, 100);
+                versuche++;
+                if (tipp > geheim) {
+                    System.out.println("Zu hoch!");
+                } else if (tipp < geheim) {
+                    System.out.println("Zu niedrig!");
+                }
+            } while (tipp != geheim);
+
+            System.out.print("Richtig! Du hast " + versuche + " Versuche gebraucht.");
+        } while (nochmal(scanner));
+
+        System.out.println("Tschüss!");
         scanner.close();
     }
 
     static int readInt(Scanner scanner, String prompt, int min, int max) {
         while (true) {
-            System.out.println(prompt);
+            System.out.print(prompt);
             if (!scanner.hasNextInt()) {
-                System.out.print("Das ist keine ganze Zahl.");
+                System.out.println("Das ist keine ganze Zahl.");
                 scanner.next();
                 continue;
             }
@@ -46,5 +49,11 @@ public class NumberGuessing {
             System.out.println("Bitte nur zwischen " + min + " und " + max + ".");
 
         }
+    }
+
+    static boolean nochmal(Scanner scanner) {
+        scanner.nextLine();
+        System.out.print("Nochmal? (J/N): ");
+        return scanner.next().equalsIgnoreCase("j");
     }
 }
