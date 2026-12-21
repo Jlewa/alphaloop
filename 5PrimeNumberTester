@@ -1,0 +1,65 @@
+package alekseiWoche1;
+
+import java.math.BigInteger;
+import java.util.Scanner;
+
+public class PrimeNumberTester1 {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        do {
+            int n = NumberGuessing.readInt(scanner, "Zahl prüfen: ", 1, Integer.MAX_VALUE);
+
+            long start = System.nanoTime();
+            boolean ergebnisA = istPrimNaiv(n);
+            long dauerA = (System.nanoTime() - start) / 1_000_000;
+
+            start = System.nanoTime();
+            boolean ergebnisB = istPrimSchnell(n);
+            long dauerB = (System.nanoTime() - start) / 1_000_000;
+
+            start = System.nanoTime();
+            boolean ergebnisC = istPrimBibliothek(n);
+            long dauerC = (System.nanoTime() - start) / 1_000_000;
+
+            System.out.println("Naiv:    " + ergebnisA + " (" + dauerA + " ms)");
+            System.out.println("Schnell: " + ergebnisB + " (" + dauerB + " ms)");
+            System.out.println("Library: " + ergebnisC + " (" + dauerC + " ms)");
+        } while (NumberGuessing.nochmal(scanner));
+
+        System.out.println("Tschüss!");
+        scanner.close();
+    }
+
+    // Variant A
+    static boolean istPrimNaiv(int n) {
+        if (n < 2) {
+            return false;
+        }
+        for (int i = 2; i < n; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Variant B
+    static boolean istPrimSchnell(int n) {
+        if (n < 2) {
+            return false;
+        }
+        for (int i = 2; i <= n / i; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Variant C
+    static boolean istPrimBibliothek(int n) {
+        return BigInteger.valueOf(n).isProbablePrime(20);
+    }
+}
